@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Expose semantic tokens as Tailwind utilities (bg-surface-1, text-text-secondary, ...). */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-border-input: var(--border-input);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-on-accent: var(--on-accent);
+  --color-highlight: var(--highlight);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  --font-sans:
+    var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Type scale (spec 7.3) */
+  --text-display: clamp(2.75rem, 1.5rem + 5vw, 5rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 600;
+  --text-h1: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h1--font-weight: 600;
+  --text-h2: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h2--font-weight: 600;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.3;
+  --text-h3--font-weight: 600;
+  --text-h4: 1.25rem;
+  --text-h4--line-height: 1.4;
+  --text-h4--font-weight: 600;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.7;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.55;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.08em;
+  --text-label--font-weight: 500;
+
+  /* Radius scale */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    color: var(--text-primary);
+  }
+
+  /* One consistent, high-contrast focus indicator (spec 7.6). */
+  :focus-visible {
+    outline: 2px solid var(--accent-hover);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Reduced motion: no transforms, no smooth scroll, no looping effects (spec 7.5). */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility section-y {
+  padding-block: var(--section-y);
+}
+
+/* ---- Hero background: CSS only, no canvas or video (spec 7.4, 17) ---------- */
+@utility hero-glow {
+  background-image: radial-gradient(60% 55% at 78% 18%, var(--accent-glow), transparent 70%);
+}
+
+@utility hero-grid {
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(70% 70% at 72% 28%, #000 0%, transparent 75%);
+  -webkit-mask-image: radial-gradient(70% 70% at 72% 28%, #000 0%, transparent 75%);
+  opacity: 0.55;
+}
+
+/* Pointer highlight: updated via CSS variables by <PointerGlow/>, fine pointers only. */
+@utility pointer-glow {
+  background-image: radial-gradient(
+    420px circle at var(--pointer-x, 70%) var(--pointer-y, 30%),
+    color-mix(in srgb, var(--accent) 9%, transparent),
+    transparent 62%
+  );
+}
+
+/* Neo-tech corner ticks for framed media (spec 7.4). */
+@utility corner-ticks {
+  --tick: 14px;
+  background:
+    linear-gradient(var(--accent), var(--accent)) top left / var(--tick) 1px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top left / 1px var(--tick) no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top right / var(--tick) 1px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top right / 1px var(--tick) no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom left / var(--tick) 1px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom left / 1px var(--tick) no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom right / var(--tick) 1px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 1px var(--tick) no-repeat;
+}
