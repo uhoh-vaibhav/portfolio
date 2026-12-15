@@ -1,0 +1,117 @@
+# Vaibhav Sahu: Portfolio
+
+Personal developer portfolio. Next.js (App Router), React, TypeScript (strict), Tailwind CSS,
+Motion, Geist Sans + Geist Mono. Dark-only (Midnight Minimalism + Neo-Tech, emerald accent).
+
+**Status: Phases 0, 1 and 2 (foundations, design system/shell, core pages) are complete.**
+Contact form, phone reveal and GitHub snapshot integration are built in Phase 3; SEO, audits
+and verified content follow in Phases 4 and 5.
+
+## Quick start
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev           # http://localhost:3000
+npm run check         # lint + typecheck + tests + production build
+```
+
+Requires Node 20.9+ (`.nvmrc` pins 22).
+
+| Script                            | What it does                                             |
+| --------------------------------- | -------------------------------------------------------- |
+| `npm run dev` / `build` / `start` | Next.js development, production build, production server |
+| `npm run lint`                    | ESLint (Next.js core-web-vitals + TypeScript rules)      |
+| `npm run typecheck`               | `tsc --noEmit` with strict settings                      |
+| `npm test`                        | Vitest (unit and component tests)                        |
+| `npm run format` / `format:check` | Prettier                                                 |
+| `npm run launch-gate`             | Checks Gate 1 content readiness (Phase 5 launch check)   |
+| `npm run check`                   | Everything CI runs, in order                             |
+
+## What is included
+
+**Phase 0: foundations**
+
+- Strict TypeScript, ESLint, Prettier, Vitest, CI (`.github/workflows/ci.yml`), Dependabot.
+- Validated environment module (`src/lib/env.ts`) and single-source site URL (`src/lib/site-url.ts`).
+- Baseline security headers; CSP in report-only mode (`next.config.ts`).
+- Sites stay out of search results until `NEXT_PUBLIC_ALLOW_INDEXING=true`.
+- Docs skeleton, runbook, checklists.
+
+**Phase 1: design system and shell**
+
+- Three-layer design tokens (`src/styles/tokens.css`): primitive palette, semantic tokens, component usage.
+- Primitives: Button, ExternalLink, Tag, StatusBadge, InternshipBadge, Container, Section, Heading,
+  Card, Divider, Callout, AvailabilityPill, icons.
+- Layout: Navbar, MobileMenu (focus trap, Escape, scroll lock, focus return), Footer, SkipLink,
+  Breadcrumbs, SocialLinks.
+- `Reveal` motion wrapper (reduced-motion aware), `AvatarSlot` placeholder, hero background.
+- Strict content schemas (`src/content/schemas.ts`) with typed loaders and a development
+  placeholder system.
+- Dev-only reference page at `/dev/design-system` (404 in production).
+
+**Phase 2: core pages**
+
+- Home sections: proof strip, featured projects, technical expertise, Jobiffi experience highlight,
+  conditional research card, contact band.
+- About page (`/about`) with journey timeline, `#experience` summary, skills by category,
+  interests, conditional certifications/achievements and Resume actions.
+- Projects index (`/projects`) with alternating 7/5 showcases and `/projects/[slug]` detail
+  template with MDX support (`@next/mdx`, `Callout`, `CodeBlock`, `Figure`, `ArchitectureFigure`)
+  and previous/next navigation.
+- Jobiffi case study template (`/experience/[slug]`) with `ConfidentialityNotice`, `InternshipBadge`,
+  and `/experience` redirect to `/about#experience`.
+- Conditional `/research` page (404 while `research` is `null`).
+- Route fade on soft navigations, `ResumeActions` (View + Download) with `X-Robots-Tag: noindex`,
+  and Gate 1 launch-readiness script (`scripts/check-launch-gate.ts`).
+
+## Rules that keep the project honest
+
+- **Only `tokens.css` contains HEX colors** (plus the `theme-color` meta). Components use semantic
+  Tailwind utilities (`bg-surface-1`, `text-text-secondary`, ...).
+- **Every off-site link uses `<ExternalLink>`** so secure `rel` attributes and the new-tab
+  announcement can't be forgotten.
+- **Absent data means absent UI.** A social profile without a URL, a resume without a PDF, or a
+  Research entry that is `null` renders nothing.
+- **Content is schema-validated at build time.** The experience case-study schema has no field for
+  repository links or screenshots, and skills cannot carry ratings.
+- **Placeholders never reach production** (`placeholder: true` entries are excluded).
+- **Do not wrap the largest hero element in `<Reveal>`**: it starts at opacity 0 and would delay LCP.
+
+## Project structure
+
+```
+scripts/               CLI checks (launch gate)
+src/
+  app/                 routes: layout, template, home, about, projects, experience, research, contact, not-found, error, dev/
+  components/
+    ui/                primitives + ResumeActions
+    layout/            navbar, mobile menu, footer, skip link, breadcrumbs, social links
+    mdx/               Callout, CodeBlock, Figure, ArchitectureFigure, ConfidentialityNotice
+    sections/          hero, proof strip, showcases, skills, experience, research, timeline, contact band
+    templates/         ProjectDetailTemplate, ExperienceCaseStudyTemplate
+    avatar/            AvatarSlot
+    motion/            Reveal, MotionProvider, PointerGlow, RouteFade
+  content/             typed, validated content + schemas + MDX bodies
+  lib/                 env, site-url, nav model, resume/public-files lookup, launch-gate, format, utils
+  styles/              tokens.css, globals.css
+tests/                 unit and component tests
+docs/                  runbook, content guide, checklists
+```
+
+## Deploying
+
+See [docs/runbook.md](docs/runbook.md). In short: import the repo into Vercel (free Hobby plan),
+set `NEXT_PUBLIC_SITE_URL`, deploy. Hobby is non-commercial; the runbook explains when to reassess.
+
+## Not yet built (by design)
+
+Contact form, phone reveal, GitHub snapshot workflow & panel (Phase 3); SEO files, structured data,
+enforced CSP, Playwright/axe/Lighthouse CI audits (Phase 4); verified content ingestion and Gate 1
+launch checks (Phase 5); analytics and backlog items (post-launch). Avatar creation is a separate,
+non-blocking track.
+
+## Verification performed
+
+Run `npm run format:check && npm run check` (with `NEXT_PUBLIC_SITE_URL` set for production builds)
+and `npm run launch-gate` (to check Gate 1 content readiness).
