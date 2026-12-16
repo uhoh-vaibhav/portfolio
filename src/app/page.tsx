@@ -1,6 +1,7 @@
 import { ContactBand } from "@/components/sections/contact-band";
 import { ExperienceHighlight } from "@/components/sections/experience-highlight";
 import { FeaturedProjects } from "@/components/sections/featured-projects";
+import { GithubPanel } from "@/components/sections/github-panel";
 import { Hero } from "@/components/sections/hero";
 import { ProofStrip, type ProofFact } from "@/components/sections/proof-strip";
 import { ResearchHighlight } from "@/components/sections/research-highlight";
@@ -14,11 +15,13 @@ import {
   site,
   skillGroups,
 } from "@/content";
+import { loadGithubSnapshot } from "@/lib/github/loader";
 
 export default function HomePage() {
   const isDev = process.env.NODE_ENV !== "production";
   const visibleProjects = getProjects();
   const visibleExperiences = getExperiences();
+  const githubSnapshot = loadGithubSnapshot();
 
   const proofFacts: ProofFact[] = [];
   if (research) {
@@ -35,6 +38,13 @@ export default function HomePage() {
       value: `${jobiffi.organization} (May–Jul 2026)`,
       href: `/experience/${jobiffi.slug}`,
       placeholder: jobiffi.placeholder,
+    });
+  }
+  if (githubSnapshot) {
+    proofFacts.push({
+      label: "GitHub",
+      value: `${githubSnapshot.profile.publicRepos} public repositories`,
+      href: "#github",
     });
   }
   const realProjects = visibleProjects.filter((p) => !p.placeholder);
@@ -61,6 +71,7 @@ export default function HomePage() {
       <SkillsSection groups={skillGroups} showDevPlaceholder={isDev} />
       <ExperienceHighlight experiences={visibleExperiences} />
       <ResearchHighlight research={research} />
+      <GithubPanel snapshot={githubSnapshot} />
       <ContactBand
         email={site.publicEmail}
         availabilityText={site.availabilityText}

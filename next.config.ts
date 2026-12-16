@@ -4,17 +4,20 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV !== "production";
 
 /**
- * Baseline Content Security Policy, delivered in REPORT-ONLY mode (Phase 0).
- * It is tightened and enforced in Phase 4. Turnstile's origin is added in Phase 3.
+ * Content Security Policy, delivered in REPORT-ONLY mode through Phase 3 (enforced in Phase 4).
+ * Turnstile's origin is permitted for script, frame and connect sources.
  * `next dev` needs 'unsafe-eval' for React refresh, so it is allowed in development only.
  */
+const turnstileOrigin = "https://challenges.cloudflare.com";
+
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' ${turnstileOrigin}${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
+  `connect-src 'self' ${turnstileOrigin}${isDev ? " ws: wss:" : ""}`,
+  `frame-src 'self' ${turnstileOrigin}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

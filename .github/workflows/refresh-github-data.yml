@@ -1,0 +1,43 @@
+name: Refresh GitHub snapshot
+
+on:
+  schedule:
+    # Daily refresh at 03:00 UTC. Only commits when snapshot contents actually change.
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-github-data
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    name: Fetch and validate GitHub snapshot
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Fetch and validate GitHub data
+        run: npm run fetch-github
+        env:
+          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
+          GITHUB_USERNAME: ${{ vars.GITHUB_USERNAME || 'uhoh-vaibhav' }}
+      - name: Commit snapshot if changed
+        run: |
+          if git diff --quiet src/data/generated/github.snapshot.json; then
+            echo "No changes to github.snapshot.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/generated/github.snapshot.json
+          git commit -m "chore(github): refresh snapshot"
+          git push

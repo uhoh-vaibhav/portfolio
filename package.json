@@ -48,6 +48,7 @@
     "test:watch": "vitest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "fetch-github": "tsx scripts/fetch-github.ts",
     "launch-gate": "tsx scripts/check-launch-gate.ts",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build"
   }

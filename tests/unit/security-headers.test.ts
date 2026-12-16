@@ -43,6 +43,13 @@ describe("baseline security headers (Phase 0)", () => {
     expect(csp).toContain("object-src 'none'");
   });
 
+  it("permits Cloudflare Turnstile in script-src, frame-src and connect-src (Phase 3)", async () => {
+    const csp = (await loadHeaders("production"))["Content-Security-Policy-Report-Only"]!;
+    expect(csp).toContain("script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com");
+    expect(csp).toContain("frame-src 'self' https://challenges.cloudflare.com");
+    expect(csp).toContain("connect-src 'self' https://challenges.cloudflare.com");
+  });
+
   it("serves resume PDFs with X-Robots-Tag: noindex and moderate caching", async () => {
     vi.resetModules();
     vi.stubEnv("NODE_ENV", "production");

@@ -3,9 +3,9 @@
 Personal developer portfolio. Next.js (App Router), React, TypeScript (strict), Tailwind CSS,
 Motion, Geist Sans + Geist Mono. Dark-only (Midnight Minimalism + Neo-Tech, emerald accent).
 
-**Status: Phases 0, 1 and 2 (foundations, design system/shell, core pages) are complete.**
-Contact form, phone reveal and GitHub snapshot integration are built in Phase 3; SEO, audits
-and verified content follow in Phases 4 and 5.
+**Status: Phases 0, 1, 2 and 3 (foundations, design system/shell, core pages, integrations) are complete.**
+SEO files, structured data, enforced CSP and Playwright/axe/Lighthouse audits follow in Phase 4,
+followed by verified content ingestion and Gate 1 checks in Phase 5.
 
 ## Quick start
 
@@ -25,6 +25,7 @@ Requires Node 20.9+ (`.nvmrc` pins 22).
 | `npm run typecheck`               | `tsc --noEmit` with strict settings                      |
 | `npm test`                        | Vitest (unit and component tests)                        |
 | `npm run format` / `format:check` | Prettier                                                 |
+| `npm run fetch-github`            | Refreshes `src/data/generated/github.snapshot.json`      |
 | `npm run launch-gate`             | Checks Gate 1 content readiness (Phase 5 launch check)   |
 | `npm run check`                   | Everything CI runs, in order                             |
 
@@ -64,6 +65,20 @@ Requires Node 20.9+ (`.nvmrc` pins 22).
 - Conditional `/research` page (404 while `research` is `null`).
 - Route fade on soft navigations, `ResumeActions` (View + Download) with `X-Robots-Tag: noindex`,
   and Gate 1 launch-readiness script (`scripts/check-launch-gate.ts`).
+
+**Phase 3: integrations**
+
+- `POST /api/contact` endpoint (`src/app/api/contact/route.ts` + `src/lib/contact-handler.ts`)
+  with content-type/size limits, strict origin check, Zod validation, honeypot + minimum fill time,
+  Cloudflare Turnstile verification (with hostname check), plain-text Resend delivery with
+  idempotency key, and outcome-only logging.
+- Contact UI (`ContactForm`, `Field`, `FormStatus`, `TurnstileWidget`, `CopyEmail`, `PhoneReveal`)
+  wired into `/contact`.
+- Turnstile origins added to `Content-Security-Policy-Report-Only` and Vercel WAF rate-limit
+  setup documented in [docs/runbook.md](docs/runbook.md).
+- GitHub GraphQL snapshot generator (`scripts/fetch-github.ts`), daily/manual workflow
+  (`.github/workflows/refresh-github-data.yml`), schema-validated loader, and empty-safe
+  `GithubPanel` on Home.
 
 ## Rules that keep the project honest
 
@@ -106,10 +121,9 @@ set `NEXT_PUBLIC_SITE_URL`, deploy. Hobby is non-commercial; the runbook explain
 
 ## Not yet built (by design)
 
-Contact form, phone reveal, GitHub snapshot workflow & panel (Phase 3); SEO files, structured data,
-enforced CSP, Playwright/axe/Lighthouse CI audits (Phase 4); verified content ingestion and Gate 1
-launch checks (Phase 5); analytics and backlog items (post-launch). Avatar creation is a separate,
-non-blocking track.
+SEO files, structured data, enforced CSP, Playwright/axe/Lighthouse CI audits (Phase 4); verified
+content ingestion and Gate 1 launch checks (Phase 5); analytics and backlog items (post-launch).
+Avatar creation is a separate, non-blocking track.
 
 ## Verification performed
 
