@@ -3,14 +3,16 @@ import { z } from "zod";
 
 /**
  * Verified experience case studies live under /experience/[slug] (decision 18).
- * The Jobiffi entry is populated here once you supply the role title, responsibilities,
- * challenges and learnings, and after every sentence passes docs/confidentiality-checklist.md.
+ * Kept empty for production until Vaibhav confirms the exact role title and approves every
+ * sentence below against docs/confidentiality-checklist.md (CR-03, CR-04).
  */
 export const experiences: Experience[] = z.array(experienceSchema).parse([]);
 
 /**
- * Development-only Jobiffi scaffold so /experience/jobiffi and the Experience cards can be
- * reviewed before verified copy arrives. Excluded from production builds (`placeholder: true`).
+ * Development-only Appendix A draft for /experience/jobiffi (spec 9.5, decision 3).
+ * Excluded from production builds while `placeholder: true`. Once verified and approved, copy
+ * into `experiences` above with `placeholder: false` and set `jobiffi-internship` placeholder
+ * to `false` in src/content/about.ts.
  */
 export const devPlaceholderExperiences: Experience[] = z.array(experienceSchema).parse([
   {
@@ -22,7 +24,7 @@ export const devPlaceholderExperiences: Experience[] = z.array(experienceSchema)
     endDate: "2026-07",
     status: "completed",
     overview:
-      "Development placeholder for the Jobiffi internship case study. Replace with verified contribution-level copy vetted against docs/confidentiality-checklist.md.",
+      "Draft preview (dev-only): Contributed to backend services, authentication flows, API security hardening, and frontend/backend integration during a three-month summer internship.",
     technologies: [
       "Node.js",
       "Express",
@@ -37,17 +39,23 @@ export const devPlaceholderExperiences: Experience[] = z.array(experienceSchema)
       "Frontend and backend integration",
     ],
     responsibilities: [
-      "Placeholder: describe general responsibilities without internal URLs, schemas or metrics.",
+      "Contributed to backend REST API endpoints supporting application workflows alongside the engineering team.",
+      "Assisted with authentication and authorization integration, including third-party sign-in providers.",
+      "Helped wire frontend views to backend endpoints cleanly with predictable response and error states.",
     ],
     contributions: [
-      "Placeholder: describe backend API and authentication contributions using contribution-level wording.",
-      "Placeholder: summarize security improvements such as rate limiting and consistent error handling.",
-      "Placeholder: describe frontend and backend integration work in general terms.",
+      "Contributed to authentication flows, including Google OAuth and LinkedIn OpenID Connect sign-in.",
+      "Worked on backend security hardening including request rate limiting and consistent error-handling middleware.",
+      "Supported full-stack API integration and request validation across client and server boundaries.",
     ],
     challenges: [
-      "Placeholder: describe engineering challenges generically (problem category and approach).",
+      "Coordinating external OAuth / OpenID Connect callback states reliably across browser redirects without exposing internal error details.",
+      "Balancing rate-limiting protections with clear client feedback for legitimate retries.",
     ],
-    learnings: ["Placeholder: summarize key engineering takeaways from the internship."],
+    learnings: [
+      "Designing uniform validation and error contracts early makes frontend integration significantly smoother.",
+      "Security defaults such as strict origin/redirect checks and defensive rate limits are far easier to maintain when centralized in middleware.",
+    ],
     placeholder: true,
   },
 ]);

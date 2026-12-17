@@ -22,7 +22,18 @@ describe("project selection", () => {
   });
 
   it("never includes placeholders or unconfirmed entries in production", () => {
-    expect(selectProjects(projects, { production: true })).toEqual([]);
+    const prod = selectProjects(projects, { production: true });
+    expect(prod.map((p) => p.slug)).toEqual(["careeros", "talent-risk", "mirage-money"]);
+
+    const base = projects[0]!;
+    const placeholder = { ...base, slug: "ph", placeholder: true };
+    const unpublished = { ...base, slug: "unpub", published: false };
+    const unconfirmed = { ...base, slug: "unconf", readinessConfirmed: false };
+    expect(
+      selectProjects([...projects, placeholder, unpublished, unconfirmed], {
+        production: true,
+      }).map((p) => p.slug),
+    ).toEqual(["careeros", "talent-risk", "mirage-money"]);
   });
 
   it("orders entries and filters unpublished ones in production", () => {
@@ -66,6 +77,8 @@ describe("site content", () => {
   it("matches the confirmed decisions", () => {
     expect(site.siteName).toBe("Vaibhav Sahu");
     expect(site.availabilityText).toBe("Open to Full-Time Opportunities and Internships");
+    expect(site.intro.placeholder).toBe(false);
+    expect(site.avatar.src).toBe("/avatar/portrait.webp");
   });
 
   it("does not expose a phone number in the site configuration", () => {

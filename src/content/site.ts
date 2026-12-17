@@ -4,9 +4,8 @@ export const site = siteConfigSchema.parse({
   siteName: "Vaibhav Sahu",
   designation: "Backend-focused Full-Stack Developer",
   intro: {
-    // TODO(content): supply your 2-3 line introduction, then set placeholder to false.
-    text: "Introduction copy pending.",
-    placeholder: true,
+    text: "I design backend services, REST APIs and full-stack web applications using Node.js, TypeScript, Python, PostgreSQL and MongoDB-with a strong focus on schema validation, application security, and applied ML systems.",
+    placeholder: false,
   },
   availabilityText: "Open to Full-Time Opportunities and Internships",
   publicEmail: "vaibhavsahu8840@gmail.com",
@@ -17,7 +16,8 @@ export const site = siteConfigSchema.parse({
     label: "Download Resume",
   },
   avatar: {
-    // Avatar creation is a separate track. When the asset exists, set `src` (e.g. "/avatar/hero.avif").
-    decorative: true,
+    src: "/avatar/portrait.webp",
+    alt: "Portrait of Vaibhav Sahu",
+    decorative: false,
   },
 });

@@ -32,6 +32,7 @@ export default function ProjectsPage() {
                 project={project}
                 reverse={index % 2 === 1}
                 index={index}
+                headingLevel={2}
               />
             ))}
           </div>

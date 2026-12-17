@@ -1,7 +1,15 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const INDEXABLE_ROUTES = ["/", "/about", "/projects", "/contact"] as const;
+const INDEXABLE_ROUTES = [
+  "/",
+  "/about",
+  "/projects",
+  "/projects/careeros",
+  "/projects/talent-risk",
+  "/projects/mirage-money",
+  "/contact",
+] as const;
 const VIEWPORTS = [
   { width: 375, height: 812 },
   { width: 640, height: 900 },
@@ -44,6 +52,13 @@ test.describe("Portfolio end-to-end & accessibility checks", () => {
         .analyze();
       expect(axeResults.violations).toEqual([]);
 
+      const brokenImages = await page.evaluate(() =>
+        Array.from(document.images)
+          .filter((img) => !img.complete || img.naturalWidth === 0)
+          .map((img) => img.src),
+      );
+      expect(brokenImages).toEqual([]);
+
       expect(pageErrors).toEqual([]);
       expect(consoleErrors).toEqual([]);
     });
@@ -72,6 +87,9 @@ test.describe("Portfolio end-to-end & accessibility checks", () => {
     expect(sitemapRes.status()).toBe(200);
     const sitemapXml = await sitemapRes.text();
     expect(sitemapXml).toContain("/about</loc>");
+    expect(sitemapXml).toContain("/projects/careeros</loc>");
+    expect(sitemapXml).toContain("/projects/talent-risk</loc>");
+    expect(sitemapXml).toContain("/projects/mirage-money</loc>");
     expect(sitemapXml).not.toContain("/resume");
     expect(sitemapXml).not.toContain("/api/");
     expect(sitemapXml).not.toContain("/dev/");

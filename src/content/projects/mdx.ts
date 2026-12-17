@@ -1,8 +1,9 @@
 import type { ComponentType } from "react";
 
 const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
-  "placeholder-project-a": () => import("./placeholder-project-a.mdx"),
-  "placeholder-project-b": () => import("./placeholder-project-b.mdx"),
+  careeros: () => import("./careeros.mdx"),
+  "talent-risk": () => import("./talent-risk.mdx"),
+  "mirage-money": () => import("./mirage-money.mdx"),
 };
 
 /** Loads optional MDX narrative for a project when a matching module is registered. */

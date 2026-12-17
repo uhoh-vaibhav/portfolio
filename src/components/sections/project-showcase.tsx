@@ -21,60 +21,72 @@ type ProjectShowcaseProps = {
   /** Alternates media and text columns on desktop (spec 9.1, 9.3). */
   reverse?: boolean;
   index?: number;
+  /** Use `2` directly under a page `<h1>`, `3` inside a titled section. */
+  headingLevel?: 2 | 3;
 };
 
 /**
  * Full-width alternating project showcase (FR-04, spec 9.1 & 9.3):
  * 7 columns media frame + 5 columns summary on desktop; stacked on mobile/tablet.
  */
-export function ProjectShowcase({ project, reverse = false, index = 0 }: ProjectShowcaseProps) {
+export function ProjectShowcase({
+  project,
+  reverse = false,
+  index = 0,
+  headingLevel = 3,
+}: ProjectShowcaseProps) {
   const cover = project.media?.cover;
 
   return (
     <Reveal delay={Math.min(index, 4) * 0.06}>
       <article className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
         <div className={cn("lg:col-span-7", reverse && "lg:order-2")}>
-          <Link
-            href={`/projects/${project.slug}`}
-            aria-label={`View ${project.title} case study`}
-            className="group relative block aspect-[16/10] overflow-hidden rounded-xl border border-border-subtle bg-surface-1 transition-colors duration-150 ease-soft hover:border-border-strong"
-          >
-            {cover ? (
-              <Image
-                src={cover.src}
-                alt={cover.alt}
-                fill
-                sizes="(min-width: 1024px) 58vw, 100vw"
-                className="object-cover transition-transform duration-250 ease-soft group-hover:scale-[1.015]"
-              />
-            ) : (
-              <div className="absolute inset-0 flex flex-col justify-between p-6 sm:p-8">
-                <div className="hero-grid absolute inset-0 opacity-35" aria-hidden="true" />
-                <div className="relative flex items-center justify-between gap-4">
-                  <span className="font-mono text-label uppercase text-accent">
-                    {"// "}
-                    {project.category}
-                  </span>
-                  <span className="font-mono text-label uppercase text-text-muted">
-                    {project.year}
-                  </span>
-                </div>
-                <div className="relative my-auto py-4">
-                  <p className="font-mono text-h4 text-text-primary">{project.title}</p>
-                  <p className="mt-2 max-w-[44ch] text-small text-text-muted">{project.summary}</p>
-                </div>
-                <div className="relative flex flex-wrap gap-2">
-                  {project.tags.slice(0, 4).map((tag) => (
-                    <Tag key={tag}>{tag}</Tag>
-                  ))}
-                </div>
-              </div>
-            )}
-            <span
-              aria-hidden="true"
-              className="corner-ticks pointer-events-none absolute inset-3"
+          <div className="group relative aspect-[16/10] rounded-xl border border-border-subtle bg-surface-1 transition-colors duration-150 ease-soft hover:border-border-strong">
+            <Link
+              href={`/projects/${project.slug}`}
+              aria-label={`View ${project.title} case study`}
+              className="absolute inset-0 z-10 rounded-xl"
             />
-          </Link>
+            <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
+              {cover ? (
+                <Image
+                  src={cover.src}
+                  alt={cover.alt}
+                  fill
+                  sizes="(min-width: 1024px) 58vw, 100vw"
+                  className="object-cover transition-transform duration-250 ease-soft group-hover:scale-[1.015]"
+                />
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 flex flex-col justify-between p-6 sm:p-8"
+                >
+                  <div className="hero-grid absolute inset-0 opacity-35" />
+                  <div className="relative flex items-center justify-between gap-4">
+                    <span className="font-mono text-label uppercase text-accent">
+                      {"// "}
+                      {project.category}
+                    </span>
+                    <span className="font-mono text-label uppercase text-text-muted">
+                      {project.year}
+                    </span>
+                  </div>
+                  <div className="relative my-auto py-4">
+                    <p className="font-mono text-h4 text-text-primary">{project.title}</p>
+                    <p className="mt-2 max-w-[44ch] text-small text-text-muted">
+                      {project.summary}
+                    </p>
+                  </div>
+                  <div className="relative flex flex-wrap gap-2">
+                    {project.tags.slice(0, 4).map((tag) => (
+                      <Tag key={tag}>{tag}</Tag>
+                    ))}
+                  </div>
+                </div>
+              )}
+              <span aria-hidden="true" className="corner-ticks absolute inset-3" />
+            </div>
+          </div>
         </div>
 
         <div className={cn("lg:col-span-5", reverse && "lg:order-1")}>
@@ -88,7 +100,7 @@ export function ProjectShowcase({ project, reverse = false, index = 0 }: Project
             ) : null}
           </div>
 
-          <Heading level={3} className="mt-4">
+          <Heading level={headingLevel} visual="h3" className="mt-4">
             <Link
               href={`/projects/${project.slug}`}
               className="transition-colors hover:text-accent-hover"
