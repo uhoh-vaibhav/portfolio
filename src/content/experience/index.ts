@@ -16,7 +16,7 @@ export const devPlaceholderExperiences: Experience[] = z.array(experienceSchema)
   {
     slug: "jobiffi",
     organization: "Jobiffi",
-    roleTitle: "Role title pending (placeholder)",
+    roleTitle: "Backend Developer Intern",
     type: "internship",
     startDate: "2026-05",
     endDate: "2026-07",

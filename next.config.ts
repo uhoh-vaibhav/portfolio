@@ -4,7 +4,7 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV !== "production";
 
 /**
- * Content Security Policy, delivered in REPORT-ONLY mode through Phase 3 (enforced in Phase 4).
+ * Content Security Policy, enforced from Phase 4 onward (spec 15, docs/runbook.md).
  * Turnstile's origin is permitted for script, frame and connect sources.
  * `next dev` needs 'unsafe-eval' for React refresh, so it is allowed in development only.
  */
@@ -25,7 +25,7 @@ const contentSecurityPolicy = [
 ].join("; ");
 
 export const securityHeaders = [
-  { key: "Content-Security-Policy-Report-Only", value: contentSecurityPolicy },
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },

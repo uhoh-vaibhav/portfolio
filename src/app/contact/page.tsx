@@ -12,11 +12,13 @@ import { Section } from "@/components/ui/section";
 import { getSocialLinks, site } from "@/content";
 import { parsePublicEnv } from "@/lib/env";
 import { getResumeInfo } from "@/lib/resume";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Contact",
+  path: "/contact",
   description: `Contact ${site.siteName} for backend or full-stack roles, internships and technical collaborations.`,
-};
+});
 
 export default function ContactPage() {
   const { NEXT_PUBLIC_TURNSTILE_SITE_KEY: turnstileSiteKey } = parsePublicEnv({

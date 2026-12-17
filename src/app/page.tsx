@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ContactBand } from "@/components/sections/contact-band";
 import { ExperienceHighlight } from "@/components/sections/experience-highlight";
 import { FeaturedProjects } from "@/components/sections/featured-projects";
@@ -6,6 +7,7 @@ import { Hero } from "@/components/sections/hero";
 import { ProofStrip, type ProofFact } from "@/components/sections/proof-strip";
 import { ResearchHighlight } from "@/components/sections/research-highlight";
 import { SkillsSection } from "@/components/sections/skill-group";
+import { JsonLd } from "@/components/seo/json-ld";
 import {
   getExperiences,
   getFeaturedProjects,
@@ -14,8 +16,17 @@ import {
   research,
   site,
   skillGroups,
+  socialLinks,
 } from "@/content";
 import { loadGithubSnapshot } from "@/lib/github/loader";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildPersonJsonLd } from "@/lib/seo/structured-data";
+import { resolveSiteUrl } from "@/lib/site-url";
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/",
+  description: `Portfolio of ${site.siteName}, a backend-focused full-stack developer building reliable APIs, web systems and secure software.`,
+});
 
 export default function HomePage() {
   const isDev = process.env.NODE_ENV !== "production";
@@ -65,6 +76,7 @@ export default function HomePage() {
 
   return (
     <>
+      <JsonLd data={buildPersonJsonLd({ siteUrl: resolveSiteUrl(), site, socials: socialLinks })} />
       <Hero />
       <ProofStrip facts={proofFacts} />
       <FeaturedProjects projects={getFeaturedProjects(3)} />

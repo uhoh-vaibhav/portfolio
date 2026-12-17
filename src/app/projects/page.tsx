@@ -4,11 +4,13 @@ import { Callout } from "@/components/ui/callout";
 import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
 import { getProjects, site } from "@/content";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Projects",
+  path: "/projects",
   description: `Independently owned software projects by ${site.siteName}, with honest build statuses.`,
-};
+});
 
 export default function ProjectsPage() {
   const visibleProjects = getProjects();

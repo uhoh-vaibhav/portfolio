@@ -1,6 +1,6 @@
 # Runbook
 
-Status: Phases 0, 1, 2 and 3 complete. Sections marked **(Phase N)** are completed when that phase ships.
+Status: Phases 0, 1, 2, 3 and 4 complete. Sections marked **(Phase N)** are completed when that phase ships.
 
 ## Local development
 
@@ -53,8 +53,8 @@ Configured in `next.config.ts` and covered by `tests/unit/security-headers.test.
 
 - Phase 0: hardening headers are enforced. The Content Security Policy is sent as
   `Content-Security-Policy-Report-Only`, so it never breaks the site while it is tuned.
-- Phase 3: add the Turnstile origin to `script-src` and `frame-src`.
-- Phase 4: review browser console reports, then switch to an enforced `Content-Security-Policy`.
+- Phase 3: Turnstile's origin added to `script-src`, `frame-src` and `connect-src`.
+- Phase 4: switched to enforced `Content-Security-Policy` (`next.config.ts`).
 
 ## Monthly routine
 
@@ -101,6 +101,26 @@ Configure one WAF custom rule in the Vercel Dashboard for the project:
 ### 5. Click-to-reveal phone number
 
 The phone number stays out of HTML, RSC payloads, metadata and structured data (`src/content/site.ts` never holds it). To enable the click-to-reveal button in Phase 5, encode the phone string using `encodePhoneCodes` (`src/lib/phone-codec.ts`) and set `ENCODED_PHONE_CODES` in `src/components/contact/encoded-phone.ts`.
+
+## Phase 4: Quality hardening, audits & secret rotation
+
+### 1. Automated audit commands
+
+Run these after `npm run build` (`NEXT_PUBLIC_SITE_URL` set):
+
+- `npm run check-privacy` — scans `.next/server/app` (HTML, RSC payloads, metadata, sitemap, robots) and client chunks to verify no phone number or `tel:` link leaked into build output.
+- `npm run check-forbidden` — scans `src/`, `public/`, and `docs/` against the `FORBIDDEN_TERMS` CI secret (confidential / EX-1 terms). Add `FORBIDDEN_TERMS` as a GitHub Actions secret before Phase 5.
+- `npm run check-links` — checks internal timeline/page routes, external `https://`/`mailto:` URL formats, and referenced local assets under `public/`.
+- `npm run test:e2e` — runs Playwright end-to-end tests + `@axe-core/playwright` WCAG 2.2 AA accessibility checks against the production server.
+- `npm run lhci` — runs Lighthouse CI assertions (`LCP < 2.5s`, `CLS < 0.1`, `TBT < 200ms`, category scores >= 0.90/0.95). Build with `NEXT_PUBLIC_SITE_URL=http://127.0.0.1:3100` and `NEXT_PUBLIC_ALLOW_INDEXING=true` for full SEO/canonical verification.
+
+### 2. Rotating contact and GitHub keys
+
+If a key is ever rotated or suspected exposed:
+
+1. **Resend (`RESEND_API_KEY`):** Create a replacement key in Resend, update `RESEND_API_KEY` in Vercel environment variables, redeploy, and revoke the old key.
+2. **Turnstile (`TURNSTILE_SECRET_KEY`):** Rotate the widget secret in Cloudflare Turnstile, update `TURNSTILE_SECRET_KEY` in Vercel, and redeploy.
+3. **GitHub snapshot (`GH_STATS_TOKEN`):** Generate a new read-only fine-grained PAT, update the `GH_STATS_TOKEN` GitHub Actions secret, run the **Refresh GitHub snapshot** workflow manually, and revoke the old token.
 
 ## Gate 2: before sharing the site (custom domain)
 

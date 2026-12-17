@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import type { ContactApiResponse } from "@/lib/contact-handler";
-import { hasLineBreak } from "@/lib/security/contact-schema";
+import { hasLineBreak } from "@/lib/security/text-sanitize";
 import { cn } from "@/lib/utils";
 import { Field, fieldControlClasses } from "./field";
 import { FormStatus } from "./form-status";

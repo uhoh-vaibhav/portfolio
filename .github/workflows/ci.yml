@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   quality:
-    name: Lint, types, tests, build
+    name: Lint, types, tests, build & audits
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -35,6 +35,40 @@ jobs:
         run: npm run build
         env:
           NEXT_PUBLIC_SITE_URL: https://example.com
+      - name: Privacy scan (phone-number absence)
+        run: npm run check-privacy
+      - name: Forbidden-terms scan
+        run: npm run check-forbidden
+        env:
+          FORBIDDEN_TERMS: ${{ secrets.FORBIDDEN_TERMS }}
+      - name: Content & asset link check
+        run: npm run check-links
+
+  browser-audits:
+    name: Playwright E2E, axe & Lighthouse CI
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Build for browser audits
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3100
+          NEXT_PUBLIC_ALLOW_INDEXING: "true"
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
+      - name: Run Playwright E2E and axe checks
+        run: npm run test:e2e
+      - name: Run Lighthouse CI budgets
+        run: npm run lhci
+        env:
+          NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3100
 
   audit:
     name: Dependency audit

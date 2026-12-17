@@ -21,6 +21,9 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@lhci/cli": "0.17.0",
+    "@playwright/test": "1.66.0",
     "@tailwindcss/postcss": "4.3.5",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
@@ -46,10 +49,15 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "playwright test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "fetch-github": "tsx scripts/fetch-github.ts",
     "launch-gate": "tsx scripts/check-launch-gate.ts",
+    "check-privacy": "tsx scripts/check-privacy.ts",
+    "check-forbidden": "tsx scripts/check-forbidden.ts",
+    "check-links": "tsx scripts/check-links.ts",
+    "lhci": "lhci autorun",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build"
   }
 }

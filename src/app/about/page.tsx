@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/json-ld";
 import { AvatarSlot } from "@/components/avatar/avatar-slot";
 import { Reveal } from "@/components/motion/reveal";
 import { ExperienceCard } from "@/components/sections/experience-card";
@@ -20,13 +21,18 @@ import {
   selectCertifications,
   site,
   skillGroups,
+  socialLinks,
 } from "@/content";
 import { getResumeInfo } from "@/lib/resume";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildPersonJsonLd } from "@/lib/seo/structured-data";
+import { resolveSiteUrl } from "@/lib/site-url";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "About",
+  path: "/about",
   description: `Background, internship experience, technical skills and engineering interests of ${site.siteName}.`,
-};
+});
 
 function monogram(name: string): string {
   return name
@@ -47,6 +53,7 @@ export default function AboutPage() {
 
   return (
     <>
+      <JsonLd data={buildPersonJsonLd({ siteUrl: resolveSiteUrl(), site, socials: socialLinks })} />
       <PageHeader
         eyebrow="// profile"
         title="About"

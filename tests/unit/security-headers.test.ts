@@ -12,7 +12,7 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-describe("baseline security headers (Phase 0)", () => {
+describe("security headers (Phase 4 enforced CSP)", () => {
   it("sends the standard hardening headers on every route", async () => {
     const headers = await loadHeaders("production");
     expect(headers["X-Content-Type-Options"]).toBe("nosniff");
@@ -22,29 +22,27 @@ describe("baseline security headers (Phase 0)", () => {
     expect(headers["Permissions-Policy"]).toContain("camera=()");
   });
 
-  it("delivers the CSP in report-only mode, not enforced, until Phase 4", async () => {
+  it("enforces Content-Security-Policy rather than report-only (Phase 4)", async () => {
     const headers = await loadHeaders("production");
-    expect(headers["Content-Security-Policy-Report-Only"]).toContain("default-src 'self'");
-    expect(headers["Content-Security-Policy"]).toBeUndefined();
+    expect(headers["Content-Security-Policy"]).toContain("default-src 'self'");
+    expect(headers["Content-Security-Policy-Report-Only"]).toBeUndefined();
   });
 
   it("allows unsafe-eval only in development", async () => {
-    expect((await loadHeaders("production"))["Content-Security-Policy-Report-Only"]).not.toContain(
+    expect((await loadHeaders("production"))["Content-Security-Policy"]).not.toContain(
       "unsafe-eval",
     );
-    expect((await loadHeaders("development"))["Content-Security-Policy-Report-Only"]).toContain(
-      "unsafe-eval",
-    );
+    expect((await loadHeaders("development"))["Content-Security-Policy"]).toContain("unsafe-eval");
   });
 
   it("forbids framing and plugin content", async () => {
-    const csp = (await loadHeaders("production"))["Content-Security-Policy-Report-Only"]!;
+    const csp = (await loadHeaders("production"))["Content-Security-Policy"]!;
     expect(csp).toContain("frame-ancestors 'none'");
     expect(csp).toContain("object-src 'none'");
   });
 
   it("permits Cloudflare Turnstile in script-src, frame-src and connect-src (Phase 3)", async () => {
-    const csp = (await loadHeaders("production"))["Content-Security-Policy-Report-Only"]!;
+    const csp = (await loadHeaders("production"))["Content-Security-Policy"]!;
     expect(csp).toContain("script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com");
     expect(csp).toContain("frame-src 'self' https://challenges.cloudflare.com");
     expect(csp).toContain("connect-src 'self' https://challenges.cloudflare.com");

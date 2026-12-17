@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/seo/json-ld";
 import { buttonClasses } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
@@ -7,14 +8,18 @@ import { ExternalLink } from "@/components/ui/external-link";
 import { Heading } from "@/components/ui/heading";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { Tag } from "@/components/ui/tag";
-import { research } from "@/content";
+import { research, site } from "@/content";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildScholarlyArticleJsonLd } from "@/lib/seo/structured-data";
+import { resolveSiteUrl } from "@/lib/site-url";
 
-export const metadata: Metadata = {
-  title: research ? research.title : "Research",
-  description: research
-    ? `${research.conference} peer-reviewed paper published in IEEE Xplore.`
-    : "Published research.",
-};
+export const metadata: Metadata = research
+  ? buildPageMetadata({
+      title: research.title,
+      description: `${research.conference} peer-reviewed paper published in IEEE Xplore.`,
+      path: "/research",
+    })
+  : { title: "Research", robots: { index: false, follow: false } };
 
 /**
  * Research page (FR-06, spec 9.6, 11.4): hidden completely until verified IEEE Xplore
@@ -23,8 +28,15 @@ export const metadata: Metadata = {
 export default function ResearchPage() {
   if (!research) notFound();
 
+  const articleJsonLd = buildScholarlyArticleJsonLd({
+    siteUrl: resolveSiteUrl(),
+    research,
+    authorName: site.siteName,
+  });
+
   return (
     <article>
+      <JsonLd data={articleJsonLd} />
       <header className="border-b border-border-subtle pb-12 pt-14 sm:pb-16 sm:pt-20">
         <Container size="prose">
           <div className="flex flex-wrap items-center gap-3">

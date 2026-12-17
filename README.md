@@ -3,9 +3,8 @@
 Personal developer portfolio. Next.js (App Router), React, TypeScript (strict), Tailwind CSS,
 Motion, Geist Sans + Geist Mono. Dark-only (Midnight Minimalism + Neo-Tech, emerald accent).
 
-**Status: Phases 0, 1, 2 and 3 (foundations, design system/shell, core pages, integrations) are complete.**
-SEO files, structured data, enforced CSP and Playwright/axe/Lighthouse audits follow in Phase 4,
-followed by verified content ingestion and Gate 1 checks in Phase 5.
+**Status: Phases 0, 1, 2, 3 and 4 (foundations, shell, core pages, integrations, quality hardening) are complete.**
+Only Phase 5 (verified content ingestion and Gate 1 checks) remains before pre-outreach Gate 2.
 
 ## Quick start
 
@@ -24,10 +23,15 @@ Requires Node 20.9+ (`.nvmrc` pins 22).
 | `npm run lint`                    | ESLint (Next.js core-web-vitals + TypeScript rules)      |
 | `npm run typecheck`               | `tsc --noEmit` with strict settings                      |
 | `npm test`                        | Vitest (unit and component tests)                        |
+| `npm run test:e2e`                | Playwright E2E + axe accessibility tests                 |
 | `npm run format` / `format:check` | Prettier                                                 |
 | `npm run fetch-github`            | Refreshes `src/data/generated/github.snapshot.json`      |
 | `npm run launch-gate`             | Checks Gate 1 content readiness (Phase 5 launch check)   |
-| `npm run check`                   | Everything CI runs, in order                             |
+| `npm run check-privacy`           | Verifies no phone numbers leak into built server output  |
+| `npm run check-forbidden`         | Scans repo for confidential `FORBIDDEN_TERMS` secret     |
+| `npm run check-links`             | Validates internal routes, URLs and public media paths   |
+| `npm run lhci`                    | Runs Lighthouse CI performance and accessibility budgets |
+| `npm run check`                   | Lint, typecheck, Vitest unit/integration tests and build |
 
 ## What is included
 
@@ -80,6 +84,17 @@ Requires Node 20.9+ (`.nvmrc` pins 22).
   (`.github/workflows/refresh-github-data.yml`), schema-validated loader, and empty-safe
   `GithubPanel` on Home.
 
+**Phase 4: quality hardening**
+
+- Per-route metadata with canonical URLs, `<= 155` character descriptions, generated `1200x630`
+  default Open Graph/X image (`src/app/opengraph-image.tsx`), `sitemap.xml` and `robots.txt`
+  (allowing resume crawl for `X-Robots-Tag: noindex`, excluding resume/API/dev/404 from sitemap).
+- JSON-LD structured data (`Person` without phone/email, `BreadcrumbList`, conditional
+  `ScholarlyArticle`).
+- Enforced `Content-Security-Policy` in `next.config.ts`.
+- Audit scripts (`check-privacy.ts`, `check-forbidden.ts`, `check-links.ts`), Playwright + axe E2E
+  suite (`tests/e2e/portfolio.spec.ts`), and Lighthouse CI budgets (`lighthouserc.cjs`).
+
 ## Rules that keep the project honest
 
 - **Only `tokens.css` contains HEX colors** (plus the `theme-color` meta). Components use semantic
@@ -121,9 +136,8 @@ set `NEXT_PUBLIC_SITE_URL`, deploy. Hobby is non-commercial; the runbook explain
 
 ## Not yet built (by design)
 
-SEO files, structured data, enforced CSP, Playwright/axe/Lighthouse CI audits (Phase 4); verified
-content ingestion and Gate 1 launch checks (Phase 5); analytics and backlog items (post-launch).
-Avatar creation is a separate, non-blocking track.
+Verified content ingestion and Gate 1 launch checks (Phase 5); analytics and backlog items
+(post-launch). Avatar creation is a separate, non-blocking track.
 
 ## Verification performed
 
