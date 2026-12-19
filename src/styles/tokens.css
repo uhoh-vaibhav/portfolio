@@ -12,7 +12,9 @@
   color-scheme: dark;
 
   /* ---- 1. Primitive palette ------------------------------------------------ */
+  --palette-black: #000000;
   --palette-midnight-950: #07090b;
+  --palette-midnight-925: #0c1316;
   --palette-midnight-900: #0d1114;
   --palette-midnight-850: #12181c;
   --palette-midnight-800: #182027;
@@ -32,9 +34,11 @@
 
   /* ---- 2. Semantic tokens -------------------------------------------------- */
   --bg: var(--palette-midnight-950);
+  --bg-lift: var(--palette-midnight-925);
   --surface-1: var(--palette-midnight-900);
   --surface-2: var(--palette-midnight-850);
   --surface-3: var(--palette-midnight-800);
+  --band-surface: color-mix(in srgb, var(--surface-1) 55%, transparent);
 
   --border-subtle: var(--palette-midnight-750);
   --border-strong: var(--palette-midnight-700);
@@ -48,7 +52,14 @@
   --accent-hover: var(--palette-emerald-300);
   --accent-deep: var(--palette-emerald-600);
   --accent-subtle: color-mix(in srgb, var(--palette-emerald-500) 10%, transparent);
-  --accent-glow: color-mix(in srgb, var(--palette-emerald-500) 12%, transparent);
+  --accent-glow: color-mix(in srgb, var(--palette-emerald-500) 6%, transparent);
+  --aurora-emerald: color-mix(in srgb, var(--palette-emerald-500) 9%, transparent);
+  --aurora-teal: color-mix(in srgb, var(--palette-teal-300) 7%, transparent);
+  --aurora-deep: color-mix(in srgb, var(--palette-emerald-600) 12%, transparent);
+  --vignette: color-mix(in srgb, var(--palette-black) 35%, transparent);
+  --horizon-accent: color-mix(in srgb, var(--palette-emerald-500) 40%, transparent);
+  --spotlight-emerald: color-mix(in srgb, var(--palette-emerald-500) 8%, transparent);
+  --footer-glow: color-mix(in srgb, var(--palette-emerald-600) 8%, var(--surface-1));
   --on-accent: var(--palette-emerald-950-ink);
 
   --highlight: var(--palette-teal-300);

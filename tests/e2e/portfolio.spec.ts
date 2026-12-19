@@ -11,11 +11,14 @@ const INDEXABLE_ROUTES = [
   "/contact",
 ] as const;
 const VIEWPORTS = [
+  { width: 320, height: 568 },
   { width: 375, height: 812 },
+  { width: 390, height: 844 },
   { width: 640, height: 900 },
   { width: 768, height: 1024 },
   { width: 1024, height: 768 },
   { width: 1280, height: 800 },
+  { width: 1440, height: 900 },
   { width: 1536, height: 960 },
 ] as const;
 
@@ -136,6 +139,52 @@ test.describe("Portfolio end-to-end & accessibility checks", () => {
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     await expect(menuButton).toBeFocused();
+  });
+
+  test("Midnight Aurora background respects mobile, reduced-motion, forced-colors and print media rules", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/", { waitUntil: "load" });
+    const desktopBg = await page.evaluate(() => {
+      const root = document.querySelector(".site-bg");
+      const aurora = document.querySelector(".animate-aurora");
+      return {
+        rootDisplay: root ? getComputedStyle(root).display : null,
+        auroraAnim: aurora ? getComputedStyle(aurora).animationName : null,
+      };
+    });
+    expect(desktopBg.rootDisplay).not.toBe("none");
+    expect(desktopBg.auroraAnim).toContain("aurora-drift");
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    const mobileAnim = await page.evaluate(() => {
+      const aurora = document.querySelector(".animate-aurora");
+      return aurora ? getComputedStyle(aurora).animationName : null;
+    });
+    expect(mobileAnim).toBe("none");
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const reducedAnim = await page.evaluate(() => {
+      const aurora = document.querySelector(".animate-aurora");
+      return aurora ? getComputedStyle(aurora).animationName : null;
+    });
+    expect(reducedAnim).toBe("none");
+
+    await page.emulateMedia({ media: "print" });
+    const printDisplay = await page.evaluate(() => {
+      const root = document.querySelector(".site-bg");
+      return root ? getComputedStyle(root).display : null;
+    });
+    expect(printDisplay).toBe("none");
+
+    await page.emulateMedia({ media: "screen", forcedColors: "active" });
+    const forcedColorsDisplay = await page.evaluate(() => {
+      const root = document.querySelector(".site-bg");
+      return root ? getComputedStyle(root).display : null;
+    });
+    expect(forcedColorsDisplay).toBe("none");
   });
 
   test("has no horizontal overflow across all target breakpoints", async ({ page }) => {

@@ -11,7 +11,7 @@ export function ResearchHighlight({ research }: { research: Research | null }) {
   if (!research) return null;
 
   return (
-    <Section aria-labelledby="research-heading" className="border-t border-border-subtle">
+    <Section aria-labelledby="research-heading" className="section-band">
       <SectionHeader
         id="research-heading"
         eyebrow="04 // research"

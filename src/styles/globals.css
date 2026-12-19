@@ -112,9 +112,74 @@
   padding-block: var(--section-y);
 }
 
-/* ---- Hero background: CSS only, no canvas or video (spec 7.4, 17) ---------- */
+/* ---- Global Midnight Aurora backdrop: CSS only, transform-only motion ------ */
+@utility site-bg-base {
+  background: linear-gradient(180deg, var(--bg-lift) 0%, var(--bg) 55%);
+}
+
+@utility site-bg-aurora {
+  background-image:
+    radial-gradient(48rem 36rem at 88% 4%, var(--aurora-emerald), transparent 70%),
+    radial-gradient(42rem 34rem at 4% 38%, var(--aurora-teal), transparent 70%),
+    radial-gradient(52rem 38rem at 92% 82%, var(--aurora-deep), transparent 70%);
+}
+
+@utility site-bg-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--border-subtle) 75%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--border-subtle) 75%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 56px 56px;
+  mask-image: radial-gradient(90% 75% at 55% 25%, black 0%, transparent 80%);
+  -webkit-mask-image: radial-gradient(90% 75% at 55% 25%, black 0%, transparent 80%);
+  opacity: 0.45;
+}
+
+@utility site-bg-vignette {
+  background: radial-gradient(120% 90% at 50% 20%, transparent 55%, var(--vignette) 100%);
+}
+
+/* Film grain: inline SVG noise tile (data: URIs permitted by CSP img-src). */
+@utility site-bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.045;
+}
+
+@keyframes aurora-drift {
+  from {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(1.5%, 2%, 0) scale(1.06);
+  }
+}
+
+@utility animate-aurora {
+  animation: aurora-drift 60s ease-in-out infinite alternate;
+  will-change: transform;
+
+  @media (max-width: 640px), (prefers-reduced-motion: reduce) {
+    animation: none;
+    will-change: auto;
+  }
+}
+
+@media (forced-colors: active), print {
+  .site-bg {
+    display: none;
+  }
+}
+
+/* ---- Hero & section backgrounds (spec 7.4, 17) --------------------------- */
 @utility hero-glow {
-  background-image: radial-gradient(60% 55% at 78% 18%, var(--accent-glow), transparent 70%);
+  background-image: radial-gradient(56% 52% at 76% 45%, var(--accent-glow), transparent 70%);
 }
 
 @utility hero-grid {
@@ -122,9 +187,26 @@
     linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
     linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
   background-size: 56px 56px;
-  mask-image: radial-gradient(70% 70% at 72% 28%, #000 0%, transparent 75%);
-  -webkit-mask-image: radial-gradient(70% 70% at 72% 28%, #000 0%, transparent 75%);
-  opacity: 0.55;
+  mask-image: radial-gradient(70% 70% at 72% 28%, black 0%, transparent 75%);
+  -webkit-mask-image: radial-gradient(70% 70% at 72% 28%, black 0%, transparent 75%);
+  opacity: 0.3;
+}
+
+@utility hero-horizon {
+  background-image: linear-gradient(to right, transparent, var(--horizon-accent), transparent);
+}
+
+@utility section-band {
+  background-image: linear-gradient(180deg, var(--band-surface), transparent 70%);
+  border-top: 1px solid var(--border-subtle);
+}
+
+@utility project-spotlight {
+  background-image: radial-gradient(65% 65% at 50% 50%, var(--spotlight-emerald), transparent 72%);
+}
+
+@utility footer-glow {
+  background-image: linear-gradient(0deg, var(--footer-glow), transparent);
 }
 
 /* Pointer highlight: updated via CSS variables by <PointerGlow/>, fine pointers only. */

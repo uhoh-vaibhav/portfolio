@@ -11,7 +11,7 @@ export function ExperienceHighlight({ experiences }: { experiences: Experience[]
   if (experiences.length === 0) return null;
 
   return (
-    <Section aria-labelledby="experience-heading" className="border-t border-border-subtle">
+    <Section aria-labelledby="experience-heading" className="section-band">
       <SectionHeader
         id="experience-heading"
         eyebrow="03 // experience"

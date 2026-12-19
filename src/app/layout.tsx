@@ -3,6 +3,7 @@ import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
+import { SiteBackground } from "@/components/layout/site-background";
 import { SkipLink } from "@/components/layout/skip-link";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { getSocialLinks, isResearchAvailable, site } from "@/content";
@@ -43,7 +44,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
-      <body className="flex min-h-dvh flex-col font-sans">
+      <body className="relative isolate flex min-h-dvh flex-col font-sans">
+        <SiteBackground />
         <noscript>
           {/* Without JavaScript, scroll reveals must not leave content invisible. */}
           <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>

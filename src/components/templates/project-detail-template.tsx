@@ -228,16 +228,16 @@ export function ProjectDetailTemplate({
         {prev || next ? (
           <nav
             aria-label="Adjacent projects"
-            className="mt-10 grid gap-4 border-t border-border-subtle pt-8 sm:grid-cols-2"
+            className="mt-10 grid grid-cols-1 gap-4 border-t border-border-subtle pt-8 sm:grid-cols-2"
           >
             {prev ? (
-              <Card interactive className="p-5">
+              <Card interactive className="min-w-0 p-5">
                 <span className="font-mono text-label uppercase text-text-muted">Previous</span>
                 <p className="mt-1 font-medium text-text-primary">
                   <ButtonLink
                     href={`/projects/${prev.slug}`}
                     variant="link"
-                    className="whitespace-normal text-left text-text-primary hover:text-accent-hover"
+                    className="max-w-full justify-start whitespace-normal text-left text-text-primary hover:text-accent-hover"
                   >
                     {prev.title}
                   </ButtonLink>
@@ -247,13 +247,13 @@ export function ProjectDetailTemplate({
               <div />
             )}
             {next ? (
-              <Card interactive className="p-5 sm:text-right">
+              <Card interactive className="min-w-0 p-5 sm:text-right">
                 <span className="font-mono text-label uppercase text-text-muted">Next</span>
                 <p className="mt-1 font-medium text-text-primary">
                   <ButtonLink
                     href={`/projects/${next.slug}`}
                     variant="link"
-                    className="whitespace-normal text-text-primary hover:text-accent-hover"
+                    className="max-w-full justify-start whitespace-normal text-left text-text-primary hover:text-accent-hover sm:justify-end sm:text-right"
                   >
                     {next.title}
                   </ButtonLink>

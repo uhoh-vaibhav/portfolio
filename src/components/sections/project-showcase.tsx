@@ -40,7 +40,11 @@ export function ProjectShowcase({
   return (
     <Reveal delay={Math.min(index, 4) * 0.06}>
       <article className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-        <div className={cn("lg:col-span-7", reverse && "lg:order-2")}>
+        <div className={cn("relative lg:col-span-7", reverse && "lg:order-2")}>
+          <div
+            aria-hidden="true"
+            className="project-spotlight pointer-events-none absolute -inset-x-3 -inset-y-6 -z-10 rounded-2xl sm:-inset-6"
+          />
           <div className="group relative aspect-[16/10] rounded-xl border border-border-subtle bg-surface-1 transition-colors duration-150 ease-soft hover:border-border-strong">
             <Link
               href={`/projects/${project.slug}`}

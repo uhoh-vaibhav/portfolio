@@ -118,7 +118,7 @@ export default function AboutPage() {
         <Section
           id="experience"
           aria-labelledby="about-experience-heading"
-          className="border-t border-border-subtle"
+          className="section-band"
         >
           <SectionHeader
             id="about-experience-heading"
