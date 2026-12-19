@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { buttonClasses } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { DownloadIcon, MenuIcon } from "@/components/ui/icons";
+import { ResumeDownloadLink } from "@/components/ui/resume-download-link";
 import { isActivePath, type NavModel } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 import { MobileMenu, type ResumeLink } from "./mobile-menu";
@@ -95,14 +96,15 @@ export function Navbar({ siteName, nav, socials, resume }: NavbarProps) {
           <div className="hidden items-center gap-2 lg:flex">
             <SocialLinks links={socials} aria-label="Social links" />
             {resume ? (
-              <a
+              <ResumeDownloadLink
                 href={resume.href}
-                download={resume.downloadName}
+                downloadName={resume.downloadName}
+                source="navbar"
                 className={buttonClasses({ variant: "ghost", size: "sm" })}
               >
                 <DownloadIcon className="size-[1.1em]" />
                 Resume
-              </a>
+              </ResumeDownloadLink>
             ) : null}
             <Link
               href={nav.contact.href}

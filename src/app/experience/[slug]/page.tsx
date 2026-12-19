@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ExperienceCaseStudyTemplate } from "@/components/templates/experience-case-study-template";
-import { getExperience, getExperiences } from "@/content";
+import { getExperience, getExperiences, site } from "@/content";
 import { loadExperienceMdx } from "@/content/experience/mdx";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
@@ -26,6 +26,8 @@ export async function generateMetadata({
     title: `${entry.organization} — Experience`,
     description: `Contribution-level internship case study at ${entry.organization}.`,
     path: `/experience/${entry.slug}`,
+    imagePath: `/experience/${entry.slug}/opengraph-image`,
+    imageAlt: `${entry.organization} — ${site.siteName}`,
   });
 }
 

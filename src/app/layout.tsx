@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
+import { VercelAnalytics } from "@/components/analytics/vercel-analytics";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { SiteBackground } from "@/components/layout/site-background";
 import { SkipLink } from "@/components/layout/skip-link";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { getSocialLinks, isResearchAvailable, site } from "@/content";
-import { isIndexingAllowed } from "@/lib/env";
+import { isAnalyticsEnabled, isIndexingAllowed } from "@/lib/env";
 import { buildNav } from "@/lib/nav";
 import { getResumeInfo } from "@/lib/resume";
 import { resolveSiteUrl } from "@/lib/site-url";
@@ -15,6 +16,7 @@ import "@/styles/globals.css";
 
 const siteUrl = resolveSiteUrl();
 const indexable = isIndexingAllowed();
+const analyticsEnabled = isAnalyticsEnabled();
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
@@ -66,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             socials={footerSocials}
           />
         </MotionProvider>
+        <VercelAnalytics enabled={analyticsEnabled} />
       </body>
     </html>
   );

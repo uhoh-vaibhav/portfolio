@@ -20,6 +20,7 @@ npm run check      # lint + types + tests + production build
 | -------------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `NEXT_PUBLIC_SITE_URL`           | Public | Canonical URL. **Required for production builds** unless Vercel's own URL variables are available. One value drives every absolute URL. |
 | `NEXT_PUBLIC_ALLOW_INDEXING`     | Public | `false` (default) emits `noindex, nofollow`. Set `true` only at Gate 2.                                                                 |
+| `NEXT_PUBLIC_ENABLE_ANALYTICS`   | Public | `false` (default). Set `true` on Vercel after enabling Web Analytics and confirming international visitor consent rules (Wave 1.3).     |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Public | Phase 3                                                                                                                                 |
 | `RESEND_API_KEY`                 | Server | Phase 3                                                                                                                                 |
 | `CONTACT_TO_EMAIL`               | Server | Phase 3. Must equal the Resend account address while on the sandbox sender.                                                             |
@@ -60,6 +61,8 @@ Configured in `next.config.ts` and covered by `tests/unit/security-headers.test.
 
 Next.js publishes scheduled security releases. Once a month (and whenever Dependabot opens a
 framework update): merge the update PR after CI passes, then confirm the production deployment.
+Annually (before expiry), refresh `SECURITY_TXT_EXPIRES` in `src/lib/seo/security-txt.ts` so
+`/.well-known/security.txt` remains current.
 
 ## Phase 2 additions
 

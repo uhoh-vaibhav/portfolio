@@ -68,9 +68,17 @@ export function Footer({
         </div>
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-6">
-          <p className="text-small text-text-muted">
-            &copy; {year} {siteName}
-          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-small text-text-muted">
+            <p>
+              &copy; {year} {siteName}
+            </p>
+            <a
+              href="/.well-known/security.txt"
+              className="underline-offset-4 transition-colors hover:text-accent-hover hover:underline"
+            >
+              security.txt
+            </a>
+          </div>
           <a
             href="#top"
             className="inline-flex items-center gap-1.5 rounded-md text-small text-text-secondary transition-colors hover:text-accent-hover"

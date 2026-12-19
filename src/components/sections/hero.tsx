@@ -4,6 +4,7 @@ import { AvailabilityPill } from "@/components/ui/availability-pill";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { ArrowRightIcon, DownloadIcon } from "@/components/ui/icons";
+import { ResumeDownloadLink } from "@/components/ui/resume-download-link";
 import { site } from "@/content";
 import { getResumeInfo } from "@/lib/resume";
 import { HeroBackground } from "./hero-background";
@@ -53,14 +54,15 @@ export function Hero() {
               <ArrowRightIcon className="size-[1.1em]" />
             </ButtonLink>
             {resume ? (
-              <a
+              <ResumeDownloadLink
                 href={resume.href}
-                download={resume.downloadName}
+                downloadName={resume.downloadName}
+                source="hero"
                 className={buttonClasses({ variant: "secondary", size: "lg" })}
               >
                 <DownloadIcon className="size-[1.1em]" />
                 {resume.label}
-              </a>
+              </ResumeDownloadLink>
             ) : null}
             <ButtonLink href="/contact" variant="link" size="lg">
               Contact me

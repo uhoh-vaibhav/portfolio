@@ -31,6 +31,8 @@ import { resolveSiteUrl } from "@/lib/site-url";
 export const metadata: Metadata = buildPageMetadata({
   title: "About",
   path: "/about",
+  imagePath: "/about/opengraph-image",
+  imageAlt: `About ${site.siteName}`,
   description: `Background, internship experience, technical skills and engineering interests of ${site.siteName}.`,
 });
 

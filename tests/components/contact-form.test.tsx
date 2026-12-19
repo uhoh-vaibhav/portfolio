@@ -65,6 +65,7 @@ describe("ContactForm", () => {
 
     await userEvent.type(screen.getByLabelText(/Name/), "Jane Recruiter");
     await userEvent.type(screen.getByLabelText(/Email/), "jane@company.com");
+    await userEvent.selectOptions(screen.getByLabelText(/Reason/), "job-opportunity");
     await userEvent.type(screen.getByLabelText(/Subject/), "Backend Opportunity");
     await userEvent.type(
       screen.getByLabelText(/Message/),
@@ -74,6 +75,11 @@ describe("ContactForm", () => {
     await userEvent.click(screen.getByRole("button", { name: "Send message" }));
 
     expect(fetchSpy).toHaveBeenCalledTimes(1);
+    const requestBody = JSON.parse(String(fetchSpy.mock.calls[0]?.[1]?.body)) as Record<
+      string,
+      unknown
+    >;
+    expect(requestBody.reason).toBe("job-opportunity");
     expect(await screen.findByText("Message sent")).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole("button", { name: "Send another message" }));

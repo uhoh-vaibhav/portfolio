@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 
 const INDEXABLE_ROUTES = [
   "/",
+  "/hire",
   "/about",
   "/projects",
   "/projects/careeros",
@@ -43,11 +44,11 @@ test.describe("Portfolio end-to-end & accessibility checks", () => {
       await expect(page.locator("h1")).toBeVisible();
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         "href",
-        route === "/" ? /^https?:\/\/[^/]+\/?$/ : new RegExp(`${route}$`),
+        route === "/" || route === "/hire" ? /^https?:\/\/[^/]+\/?$/ : new RegExp(`${route}$`),
       );
       await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
         "content",
-        /\/opengraph-image/,
+        route === "/" ? /\/opengraph-image$/ : new RegExp(`${route}/opengraph-image$`),
       );
 
       const axeResults = await new AxeBuilder({ page })
@@ -112,6 +113,25 @@ test.describe("Portfolio end-to-end & accessibility checks", () => {
 
     const researchRes = await request.get("/research");
     expect(researchRes.status()).toBe(404);
+
+    const securityRes = await request.get("/.well-known/security.txt");
+    expect(securityRes.status()).toBe(200);
+    expect(securityRes.headers()["content-type"]).toContain("text/plain");
+    const securityBody = await securityRes.text();
+    expect(securityBody).toContain("Contact: mailto:vaibhavsahu8840@gmail.com");
+    expect(securityBody).toContain("Canonical: http://127.0.0.1:3100/.well-known/security.txt");
+    expect(securityBody).toContain("Expires:");
+
+    for (const ogPath of [
+      "/opengraph-image",
+      "/hire/opengraph-image",
+      "/about/opengraph-image",
+      "/projects/careeros/opengraph-image",
+    ]) {
+      const ogRes = await request.get(ogPath);
+      expect(ogRes.status(), ogPath).toBe(200);
+      expect(ogRes.headers()["content-type"]).toContain("image/png");
+    }
   });
 
   test("/experience redirects to /about#experience", async ({ page }) => {
@@ -236,6 +256,7 @@ test.describe("Portfolio end-to-end & accessibility checks", () => {
 
     await page.getByRole("textbox", { name: /Name/ }).fill("Jane Recruiter");
     await page.getByRole("textbox", { name: /Email/ }).fill("jane@company.com");
+    await page.getByRole("combobox", { name: /Reason/ }).selectOption("job-opportunity");
     await page.getByRole("textbox", { name: /Subject/ }).fill("Backend Engineer Role");
     await page
       .getByRole("textbox", { name: /Message/ })
@@ -251,9 +272,12 @@ test.describe("Portfolio end-to-end & accessibility checks", () => {
       page.getByRole("status").getByRole("link", { name: "vaibhavsahu8840@gmail.com" }),
     ).toBeVisible();
 
-    // Now test 200 success confirmation.
+    // Now test 200 success confirmation and verify reason triage field in request JSON.
+    let submittedReason: unknown;
     await page.unroute("**/api/contact");
     await page.route("**/api/contact", async (route) => {
+      const body = route.request().postDataJSON() as Record<string, unknown>;
+      submittedReason = body.reason;
       await route.fulfill({
         status: 200,
         contentType: "application/json",
@@ -262,6 +286,7 @@ test.describe("Portfolio end-to-end & accessibility checks", () => {
     });
     await page.getByRole("button", { name: "Send message" }).click();
     await expect(page.getByRole("status")).toContainText("Message sent");
+    expect(submittedReason).toBe("job-opportunity");
     await expect(page.getByRole("button", { name: "Send another message" })).toBeVisible();
   });
 });

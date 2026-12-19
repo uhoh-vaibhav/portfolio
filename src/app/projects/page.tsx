@@ -9,6 +9,8 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: "Projects",
   path: "/projects",
+  imagePath: "/projects/opengraph-image",
+  imageAlt: `Projects by ${site.siteName}`,
   description: `Independently owned software projects by ${site.siteName}, with honest build statuses.`,
 });
 

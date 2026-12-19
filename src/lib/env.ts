@@ -17,6 +17,10 @@ export const publicEnvSchema = z.object({
     emptyToUndefined,
     z.enum(["true", "false"]).default("false"),
   ),
+  NEXT_PUBLIC_ENABLE_ANALYTICS: z.preprocess(
+    emptyToUndefined,
+    z.enum(["true", "false"]).default("false"),
+  ),
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: optional(z.string().min(1)),
 });
 
@@ -76,4 +80,8 @@ export function requireContactEnv(source: Source = process.env): ContactEnv {
 
 export function isIndexingAllowed(source: Source = process.env): boolean {
   return parsePublicEnv(source).NEXT_PUBLIC_ALLOW_INDEXING === "true";
+}
+
+export function isAnalyticsEnabled(source: Source = process.env): boolean {
+  return parsePublicEnv(source).NEXT_PUBLIC_ENABLE_ANALYTICS === "true";
 }

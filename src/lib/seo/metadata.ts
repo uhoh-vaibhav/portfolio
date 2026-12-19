@@ -8,6 +8,11 @@ type PageMetadataInput = {
   title?: string;
   description: string;
   path: string;
+  /** Override canonical path (for example `/hire` pointing canonical to `/`). */
+  canonicalPath?: string;
+  /** Per-route Open Graph / X image path. Defaults to `/opengraph-image`. */
+  imagePath?: string;
+  imageAlt?: string;
   noIndex?: boolean;
 };
 
@@ -31,6 +36,9 @@ export function buildPageMetadata({
   title,
   description,
   path,
+  canonicalPath,
+  imagePath = "/opengraph-image",
+  imageAlt = `${site.siteName} — ${site.designation}`,
   noIndex = false,
 }: PageMetadataInput): Metadata {
   const safeDescription = clampDescription(description);
@@ -41,7 +49,7 @@ export function buildPageMetadata({
   return {
     ...(title ? { title } : {}),
     description: safeDescription,
-    alternates: { canonical: path },
+    alternates: { canonical: canonicalPath ?? path },
     openGraph: {
       type: "website",
       url: path,
@@ -50,10 +58,10 @@ export function buildPageMetadata({
       siteName: site.siteName,
       images: [
         {
-          url: "/opengraph-image",
+          url: imagePath,
           width: 1200,
           height: 630,
-          alt: `${site.siteName} — ${site.designation}`,
+          alt: imageAlt,
         },
       ],
     },
@@ -61,7 +69,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description: safeDescription,
-      images: ["/opengraph-image"],
+      images: [imagePath],
     },
     ...(noIndex ? { robots: { index: false, follow: false } } : {}),
   };

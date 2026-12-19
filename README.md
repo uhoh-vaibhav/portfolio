@@ -95,6 +95,14 @@ Requires Node 20.9+ (`.nvmrc` pins 22).
 - Audit scripts (`check-privacy.ts`, `check-forbidden.ts`, `check-links.ts`), Playwright + axe E2E
   suite (`tests/e2e/portfolio.spec.ts`), and Lighthouse CI budgets (`lighthouserc.cjs`).
 
+**Wave 1 enhancements (post-MVP conversion & security signals):**
+
+- Shareable recruiter snapshot at `/hire` (`canonical` pointing to `/`).
+- Opt-in Vercel Web Analytics (`NEXT_PUBLIC_ENABLE_ANALYTICS=true`) + `resume_downloaded` custom
+  event (`src/lib/analytics.ts`) and build-time resume last-updated label (`src/lib/resume.ts`).
+- Contact reason triage selector, per-route/project Open Graph images
+  (`src/lib/seo/og-image.tsx`), and static RFC 9116 `/.well-known/security.txt`.
+
 ## Rules that keep the project honest
 
 - **Only `tokens.css` contains HEX colors** (plus the `theme-color` meta). Components use semantic

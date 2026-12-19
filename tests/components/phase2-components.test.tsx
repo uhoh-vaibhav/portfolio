@@ -68,13 +68,15 @@ describe("ResumeActions", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it("renders Download and View Resume actions from one path", () => {
+  it("renders Download and View Resume actions and build-time updated date", () => {
     render(
       <ResumeActions
         resume={{
           href: "/resume/Vaibhav-Sahu-Resume.pdf",
           downloadName: "Vaibhav-Sahu-Resume.pdf",
           label: "Download Resume",
+          updatedAtIso: "2026-12-19T00:00:00.000Z",
+          updatedLabel: "Dec 19, 2026",
         }}
       />,
     );
@@ -83,6 +85,7 @@ describe("ResumeActions", () => {
     const view = screen.getByRole("link", { name: "View Resume, opens in a new tab" });
     expect(view).toHaveAttribute("target", "_blank");
     expect(view).toHaveAttribute("rel", "noopener noreferrer");
+    expect(screen.getByText(/Dec 19, 2026/)).toBeInTheDocument();
   });
 });
 

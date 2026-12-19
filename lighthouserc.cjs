@@ -13,6 +13,7 @@ module.exports = {
       startServerReadyTimeout: 30000,
       url: [
         "http://127.0.0.1:3100/",
+        "http://127.0.0.1:3100/hire",
         "http://127.0.0.1:3100/about",
         "http://127.0.0.1:3100/projects",
         "http://127.0.0.1:3100/contact",

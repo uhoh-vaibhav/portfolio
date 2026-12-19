@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { CONTACT_REASON_IDS } from "./contact-reasons";
 import { hasLineBreak, sanitizeMessage, sanitizeSingleLine } from "./text-sanitize";
 
 export { hasLineBreak, sanitizeMessage, sanitizeSingleLine };
@@ -29,6 +30,7 @@ export const contactPayloadSchema = z
         z.email("Enter a valid email address.").max(254, "Email must be 254 characters or fewer."),
       ),
     subject: singleLineField("Subject", 3, 120),
+    reason: z.enum(CONTACT_REASON_IDS).optional().default("general"),
     message: z
       .string()
       .transform(sanitizeMessage)

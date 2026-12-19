@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ProjectDetailTemplate } from "@/components/templates/project-detail-template";
-import { getAdjacentProjects, getProject, getProjects } from "@/content";
+import { getAdjacentProjects, getProject, getProjects, site } from "@/content";
 import { loadProjectMdx } from "@/content/projects/mdx";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
@@ -26,6 +26,8 @@ export async function generateMetadata({
     title: project.title,
     description: project.summary,
     path: `/projects/${project.slug}`,
+    imagePath: `/projects/${project.slug}/opengraph-image`,
+    imageAlt: `${project.title} — ${site.siteName}`,
   });
 }
 

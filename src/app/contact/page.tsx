@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CopyEmail } from "@/components/contact/copy-email";
 import { ContactForm } from "@/components/contact/contact-form";
 import { PhoneReveal } from "@/components/contact/phone-reveal";
@@ -17,6 +18,8 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact",
   path: "/contact",
+  imagePath: "/contact/opengraph-image",
+  imageAlt: `Contact ${site.siteName}`,
   description: `Contact ${site.siteName} for backend or full-stack roles, internships and technical collaborations.`,
 });
 
@@ -72,6 +75,17 @@ export default function ContactPage() {
                 <ResumeActions resume={resume} size="md" />
               </div>
             ) : null}
+
+            <p className="border-t border-border-subtle pt-6 text-small text-text-secondary">
+              Evaluating for a role?{" "}
+              <Link
+                href="/hire"
+                className="font-medium text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent-hover hover:decoration-accent-hover"
+              >
+                View one-page hiring snapshot
+              </Link>
+              .
+            </p>
           </div>
 
           <Card className="p-6 sm:p-8 lg:col-span-7">

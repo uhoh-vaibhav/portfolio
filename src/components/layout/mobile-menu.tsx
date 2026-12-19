@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { buttonClasses } from "@/components/ui/button";
 import { CloseIcon, DownloadIcon } from "@/components/ui/icons";
+import { ResumeDownloadLink } from "@/components/ui/resume-download-link";
 import type { NavItem } from "@/lib/nav";
 import { isActivePath } from "@/lib/nav";
 import { cn } from "@/lib/utils";
@@ -128,15 +129,16 @@ export function MobileMenu({
 
         <div className="mt-8 flex flex-col gap-3">
           {resume ? (
-            <a
+            <ResumeDownloadLink
               href={resume.href}
-              download={resume.downloadName}
+              downloadName={resume.downloadName}
+              source="mobile-menu"
               onClick={onClose}
               className={buttonClasses({ variant: "secondary", size: "lg" })}
             >
               <DownloadIcon className="size-[1.1em]" />
               {resume.label}
-            </a>
+            </ResumeDownloadLink>
           ) : null}
           <Link
             href={contact.href}

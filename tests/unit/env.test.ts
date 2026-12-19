@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { isIndexingAllowed, parsePublicEnv, parseServerEnv, requireContactEnv } from "@/lib/env";
+import {
+  isAnalyticsEnabled,
+  isIndexingAllowed,
+  parsePublicEnv,
+  parseServerEnv,
+  requireContactEnv,
+} from "@/lib/env";
 
 describe("environment validation", () => {
   it("defaults indexing to off and treats empty strings as unset", () => {
@@ -18,6 +24,12 @@ describe("environment validation", () => {
     expect(isIndexingAllowed({})).toBe(false);
     expect(isIndexingAllowed({ NEXT_PUBLIC_ALLOW_INDEXING: "true" })).toBe(true);
     expect(() => isIndexingAllowed({ NEXT_PUBLIC_ALLOW_INDEXING: "yes" })).toThrow();
+  });
+
+  it("only enables analytics when explicitly set to true", () => {
+    expect(isAnalyticsEnabled({})).toBe(false);
+    expect(isAnalyticsEnabled({ NEXT_PUBLIC_ENABLE_ANALYTICS: "true" })).toBe(true);
+    expect(() => isAnalyticsEnabled({ NEXT_PUBLIC_ENABLE_ANALYTICS: "1" })).toThrow();
   });
 
   it("validates the recipient address format", () => {

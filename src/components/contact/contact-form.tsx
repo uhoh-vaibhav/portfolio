@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import type { ContactApiResponse } from "@/lib/contact-handler";
+import { CONTACT_REASON_OPTIONS, type ContactReason } from "@/lib/security/contact-reasons";
 import { hasLineBreak } from "@/lib/security/text-sanitize";
 import { cn } from "@/lib/utils";
 import { Field, fieldControlClasses } from "./field";
@@ -17,6 +18,7 @@ type ContactFormProps = {
 type FormValues = {
   name: string;
   email: string;
+  reason: ContactReason;
   subject: string;
   message: string;
   website: string;
@@ -25,6 +27,7 @@ type FormValues = {
 const initialValues: FormValues = {
   name: "",
   email: "",
+  reason: "general",
   subject: "",
   message: "",
   website: "",
@@ -160,6 +163,7 @@ export function ContactForm({ publicEmail, turnstileSiteKey }: ContactFormProps)
         body: JSON.stringify({
           name: values.name,
           email: values.email,
+          reason: values.reason,
           subject: values.subject,
           message: values.message,
           turnstileToken,
@@ -261,22 +265,41 @@ export function ContactForm({ publicEmail, turnstileSiteKey }: ContactFormProps)
         </Field>
       </div>
 
-      <Field id="contact-subject" label="Subject" required error={fieldErrors.subject}>
-        <input
-          ref={subjectRef}
-          id="contact-subject"
-          name="subject"
-          type="text"
-          required
-          maxLength={120}
-          disabled={submitting}
-          value={values.subject}
-          onChange={(e) => updateField("subject", e.target.value)}
-          aria-invalid={Boolean(fieldErrors.subject)}
-          aria-describedby={fieldErrors.subject ? "contact-subject-error" : undefined}
-          className={cn(fieldControlClasses, fieldErrors.subject && "border-danger")}
-        />
-      </Field>
+      <div className="grid gap-6 sm:grid-cols-2">
+        <Field id="contact-reason" label="Reason">
+          <select
+            id="contact-reason"
+            name="reason"
+            disabled={submitting}
+            value={values.reason}
+            onChange={(e) => updateField("reason", e.target.value as ContactReason)}
+            className={fieldControlClasses}
+          >
+            {CONTACT_REASON_OPTIONS.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </Field>
+
+        <Field id="contact-subject" label="Subject" required error={fieldErrors.subject}>
+          <input
+            ref={subjectRef}
+            id="contact-subject"
+            name="subject"
+            type="text"
+            required
+            maxLength={120}
+            disabled={submitting}
+            value={values.subject}
+            onChange={(e) => updateField("subject", e.target.value)}
+            aria-invalid={Boolean(fieldErrors.subject)}
+            aria-describedby={fieldErrors.subject ? "contact-subject-error" : undefined}
+            className={cn(fieldControlClasses, fieldErrors.subject && "border-danger")}
+          />
+        </Field>
+      </div>
 
       <Field
         id="contact-message"

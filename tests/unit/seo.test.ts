@@ -82,6 +82,19 @@ describe("SEO metadata helpers", () => {
       expect.objectContaining({ url: "/opengraph-image", width: 1200, height: 630 }),
     ]);
     expect(meta.twitter).toMatchObject({ card: "summary_large_image" });
+
+    const hireMeta = buildPageMetadata({
+      title: "Hiring Snapshot",
+      path: "/hire",
+      canonicalPath: "/",
+      imagePath: "/hire/opengraph-image",
+      description: "Recruiter summary.",
+    });
+    expect(hireMeta.alternates?.canonical).toBe("/");
+    expect(hireMeta.openGraph?.url).toBe("/hire");
+    expect(hireMeta.openGraph?.images).toEqual([
+      expect.objectContaining({ url: "/hire/opengraph-image", width: 1200, height: 630 }),
+    ]);
   });
 });
 

@@ -7,7 +7,8 @@ import { Tag } from "@/components/ui/tag";
 import type { SkillGroup as SkillGroupData } from "@/content/schemas";
 
 /**
- * Single capability group: heading + plain technology labels, never ratings or bars (CR-08).
+ * Single capability group: heading + plain technology labels,
+ * never proficiency ratings or bars (CR-08).
  */
 export function SkillGroup({ group }: { group: SkillGroupData }) {
   if (group.items.length === 0) return null;

@@ -1,3 +1,4 @@
+import { formatContactReasonLabel } from "@/lib/security/contact-reasons";
 import type { SanitizedContactPayload } from "@/lib/security/contact-schema";
 import type { EmailConfig } from "./config";
 
@@ -6,7 +7,8 @@ const RESEND_EMAILS_URL = "https://api.resend.com/emails";
 export type SendContactEmailInput = {
   config: EmailConfig;
   apiKey: string;
-  payload: Pick<SanitizedContactPayload, "name" | "email" | "subject" | "message">;
+  payload: Pick<SanitizedContactPayload, "name" | "email" | "subject" | "message"> &
+    Partial<Pick<SanitizedContactPayload, "reason">>;
   idempotencyKey: string;
   maxAttempts?: number;
   fetchImpl?: typeof fetch;
@@ -17,15 +19,22 @@ export type SendContactEmailResult =
 
 export function formatContactPlainText(
   config: EmailConfig,
-  payload: Pick<SanitizedContactPayload, "name" | "email" | "subject" | "message">,
+  payload: Pick<SanitizedContactPayload, "name" | "email" | "subject" | "message"> &
+    Partial<Pick<SanitizedContactPayload, "reason">>,
 ): { subject: string; text: string } {
+  const reasonInfo = formatContactReasonLabel(payload.reason);
+  const subject = reasonInfo.tag
+    ? `${config.subjectPrefix} ${reasonInfo.tag} ${payload.subject}`
+    : `${config.subjectPrefix} ${payload.subject}`;
+
   return {
-    subject: `${config.subjectPrefix} ${payload.subject}`,
+    subject,
     text: [
       "New portfolio contact submission",
       "",
       `Name: ${payload.name}`,
       `Email: ${payload.email}`,
+      ...(payload.reason ? [`Reason: ${reasonInfo.label}`] : []),
       `Subject: ${payload.subject}`,
       "",
       "Message:",
