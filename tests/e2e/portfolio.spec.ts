@@ -52,12 +52,15 @@ test.describe("Portfolio end-to-end & accessibility checks", () => {
         .analyze();
       expect(axeResults.violations).toEqual([]);
 
-      const brokenImages = await page.evaluate(() =>
-        Array.from(document.images)
-          .filter((img) => !img.complete || img.naturalWidth === 0)
-          .map((img) => img.src),
-      );
-      expect(brokenImages).toEqual([]);
+      const images = page.locator("img");
+      const imageCount = await images.count();
+      for (let i = 0; i < imageCount; i++) {
+        const img = images.nth(i);
+        await img.scrollIntoViewIfNeeded();
+        await expect
+          .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
+          .toBe(true);
+      }
 
       expect(pageErrors).toEqual([]);
       expect(consoleErrors).toEqual([]);

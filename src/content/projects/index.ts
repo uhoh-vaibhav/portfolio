@@ -49,6 +49,13 @@ export const projects: Project[] = z.array(projectSchema).parse([
       github: "https://github.com/uhoh-vaibhav/CareerOS",
       live: "https://career-os-theta-vert.vercel.app",
     },
+    media: {
+      cover: {
+        src: "/images/projects/careeros.webp",
+        alt: "CareerOS student overview dashboard showing career readiness score, mock interview action, resume ATS score, skill match, and target role skill gap.",
+        caption: "CareerOS student overview dashboard.",
+      },
+    },
     published: true,
     placeholder: false,
     readinessConfirmed: true,
@@ -86,6 +93,13 @@ export const projects: Project[] = z.array(projectSchema).parse([
     links: {
       github: "https://github.com/uhoh-vaibhav/talent_risk",
     },
+    media: {
+      cover: {
+        src: "/images/projects/talent-risk.webp",
+        alt: "Talent Risk AI workforce overview dashboard showing dataset baselines, 2x2 talent matrix distribution, classifier metrics, SHAP engine status, and demographic fairness compliance.",
+        caption: "Talent Risk & Promotion Intelligence overview dashboard.",
+      },
+    },
     published: true,
     placeholder: false,
     readinessConfirmed: true,
@@ -122,6 +136,13 @@ export const projects: Project[] = z.array(projectSchema).parse([
     ],
     links: {
       github: "https://github.com/uhoh-vaibhav/expenses_track",
+    },
+    media: {
+      cover: {
+        src: "/images/projects/mirage-money.webp",
+        alt: "MiRAGE Money budgeting home screen showing current pay cycle, days left, safe-to-spend balance, daily safe spend allowance, unassigned balance prompt, and navigation bar.",
+        caption: "MiRAGE Money pay-cycle safe-to-spend interface.",
+      },
     },
     published: true,
     placeholder: false,

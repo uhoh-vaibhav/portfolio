@@ -54,7 +54,7 @@ export function Figure({
               alt={alt}
               fill
               sizes="(min-width: 1024px) 768px, 100vw"
-              className="object-cover"
+              className="object-contain p-2 sm:p-3"
             />
           )
         ) : (
