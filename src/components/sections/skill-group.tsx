@@ -14,18 +14,20 @@ export function SkillGroup({ group }: { group: SkillGroupData }) {
   if (group.items.length === 0) return null;
 
   return (
-    <Card className="h-full">
-      <Heading level={3} visual="h4">
-        {group.name}
-      </Heading>
-      <ul className="mt-4 flex flex-wrap gap-2">
-        {group.items.map((item) => (
-          <li key={item.label}>
-            <Tag>{item.label}</Tag>
-          </li>
-        ))}
-      </ul>
-    </Card>
+    <div className="skill-card-wrap h-full">
+      <Card className="skill-card h-full">
+        <Heading level={3} visual="h4">
+          {group.name}
+        </Heading>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {group.items.map((item) => (
+            <li key={item.label}>
+              <Tag className="skill-chip">{item.label}</Tag>
+            </li>
+          ))}
+        </ul>
+      </Card>
+    </div>
   );
 }
 

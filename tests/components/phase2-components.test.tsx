@@ -108,7 +108,7 @@ describe("SkillsSection", () => {
   });
 
   it("renders non-empty categories without ratings", () => {
-    render(
+    const { container } = render(
       <SkillsSection
         groups={[
           { name: "Backend", items: [{ label: "Node.js" }, { label: "Express" }] },
@@ -117,7 +117,10 @@ describe("SkillsSection", () => {
       />,
     );
     expect(screen.getByText("Backend")).toBeInTheDocument();
-    expect(screen.getByText("Node.js")).toBeInTheDocument();
+    const chip = screen.getByText("Node.js");
+    expect(chip).toBeInTheDocument();
+    expect(chip).toHaveClass("skill-chip");
+    expect(container.querySelector(".skill-card-wrap .skill-card")).not.toBeNull();
     expect(screen.queryByText("Empty")).not.toBeInTheDocument();
   });
 });

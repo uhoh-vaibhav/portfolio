@@ -231,3 +231,71 @@
     linear-gradient(var(--accent), var(--accent)) bottom right / var(--tick) 1px no-repeat,
     linear-gradient(var(--accent), var(--accent)) bottom right / 1px var(--tick) no-repeat;
 }
+
+/* ---- Interactive Skills cards & chips (skill.md) -------------------------- */
+.skill-card {
+  transition:
+    transform var(--duration-base) var(--ease-soft),
+    background-color var(--duration-base) var(--ease-soft),
+    border-color var(--duration-base) var(--ease-soft),
+    box-shadow var(--duration-base) var(--ease-soft);
+}
+
+.skill-chip {
+  position: relative;
+  transition:
+    transform 220ms var(--ease-soft),
+    background-color 220ms var(--ease-soft),
+    border-color 220ms var(--ease-soft),
+    color 220ms var(--ease-soft),
+    box-shadow 220ms var(--ease-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .skill-card-wrap:hover .skill-card {
+    transform: scale(0.98);
+    background-color: var(--skill-card-hover-bg);
+    border-color: var(--skill-card-hover-border);
+    box-shadow: var(--skill-card-hover-shadow);
+  }
+
+  .skill-card-wrap:hover .skill-chip {
+    border-color: var(--skill-chip-card-hover-border);
+  }
+
+  .skill-card-wrap .skill-chip:hover {
+    z-index: 1;
+    transform: translateY(-2px) scale(1.04);
+    background-color: var(--skill-chip-hover-bg);
+    border-color: var(--skill-chip-hover-border);
+    color: var(--text-primary);
+    box-shadow: var(--skill-chip-hover-shadow);
+  }
+}
+
+.skill-card:focus-visible,
+.skill-card-wrap:focus-within .skill-card {
+  background-color: var(--skill-card-hover-bg);
+  border-color: var(--skill-card-hover-border);
+  box-shadow: var(--skill-card-hover-shadow);
+}
+
+.skill-chip:focus-visible {
+  z-index: 1;
+  background-color: var(--skill-chip-hover-bg);
+  border-color: var(--skill-chip-hover-border);
+  color: var(--text-primary);
+  box-shadow: var(--skill-chip-hover-shadow);
+  outline: 2px solid var(--accent-hover);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-card-wrap:hover .skill-card,
+  .skill-card-wrap .skill-chip:hover,
+  .skill-card:focus-visible,
+  .skill-card-wrap:focus-within .skill-card,
+  .skill-chip:focus-visible {
+    transform: none;
+  }
+}

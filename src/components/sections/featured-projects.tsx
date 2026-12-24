@@ -17,7 +17,7 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
       <div className="mb-10 flex flex-wrap items-end justify-between gap-6 sm:mb-14">
         <SectionHeader
           id="featured-projects-heading"
-          eyebrow="01 // selected work"
+          eyebrow="01 // Featured projects"
           title="Featured projects"
           description="Independently owned systems and applications, labeled with their true build state."
           className="mb-0 sm:mb-0"

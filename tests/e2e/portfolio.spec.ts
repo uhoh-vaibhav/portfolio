@@ -289,4 +289,53 @@ test.describe("Portfolio end-to-end & accessibility checks", () => {
     expect(submittedReason).toBe("job-opportunity");
     await expect(page.getByRole("button", { name: "Send another message" })).toBeVisible();
   });
+
+  test("Skills cards scale down on hover while chips independently lift and respect reduced motion", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/", { waitUntil: "load" });
+
+    const cardWrap = page.locator(".skill-card-wrap").first();
+    const card = cardWrap.locator(".skill-card");
+    const chip = cardWrap.locator(".skill-chip").first();
+
+    await cardWrap.scrollIntoViewIfNeeded();
+    await expect(card).toBeVisible();
+
+    await card.hover({ position: { x: 16, y: 16 } });
+    await expect(async () => {
+      const state = await card.evaluate((el) => {
+        const s = getComputedStyle(el);
+        return { transform: s.transform, boxShadow: s.boxShadow };
+      });
+      expect(state.transform).toContain("0.98");
+      expect(state.boxShadow).not.toBe("none");
+    }).toPass();
+
+    await chip.hover();
+    await expect(async () => {
+      const chipState = await chip.evaluate((el) => {
+        const s = getComputedStyle(el);
+        return { transform: s.transform, boxShadow: s.boxShadow };
+      });
+      expect(chipState.transform).toContain("1.04");
+      expect(chipState.boxShadow).not.toBe("none");
+    }).toPass();
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await chip.hover();
+    await expect(async () => {
+      const reduced = await page.evaluate(() => {
+        const c = document.querySelector(".skill-card");
+        const t = document.querySelector(".skill-chip");
+        return {
+          cardTransform: c ? getComputedStyle(c).transform : null,
+          chipTransform: t ? getComputedStyle(t).transform : null,
+        };
+      });
+      expect(reduced.cardTransform).toBe("none");
+      expect(reduced.chipTransform).toBe("none");
+    }).toPass();
+  });
 });

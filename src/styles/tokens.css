@@ -60,6 +60,17 @@
   --horizon-accent: color-mix(in srgb, var(--palette-emerald-500) 40%, transparent);
   --spotlight-emerald: color-mix(in srgb, var(--palette-emerald-500) 8%, transparent);
   --footer-glow: color-mix(in srgb, var(--palette-emerald-600) 8%, var(--surface-1));
+  --skill-card-hover-bg: color-mix(in srgb, var(--accent) 6%, var(--surface-2));
+  --skill-card-hover-border: color-mix(in srgb, var(--accent) 34%, var(--border-strong));
+  --skill-card-hover-shadow:
+    0 12px 28px -12px color-mix(in srgb, var(--palette-black) 65%, transparent),
+    0 0 24px -6px color-mix(in srgb, var(--accent) 22%, transparent);
+  --skill-chip-card-hover-border: color-mix(in srgb, var(--accent) 16%, var(--border-subtle));
+  --skill-chip-hover-bg: color-mix(in srgb, var(--accent) 16%, var(--surface-3));
+  --skill-chip-hover-border: color-mix(in srgb, var(--accent-hover) 58%, var(--border-strong));
+  --skill-chip-hover-shadow:
+    0 4px 12px -4px color-mix(in srgb, var(--palette-black) 55%, transparent),
+    0 0 14px -2px color-mix(in srgb, var(--accent) 34%, transparent);
   --on-accent: var(--palette-emerald-950-ink);
 
   --highlight: var(--palette-teal-300);
